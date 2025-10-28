@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@keyframes float {
+  0%   { transform: translateY(0)}
+  50%  { transform: translateY(-40px);}
+  100% { transform: translateY(0);}
+}
+
+/* Aplica la animación a todos los elementos dentro del contenedor */
+/* .banner-animated * {
+  animation-name: float;
+  animation-duration: 3.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+} */
+
+.banner-list > .banner-item {
+  animation-name: float;
+  animation-duration: 4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Desfase (stagger) por elemento — ajusta los delays y el número de children según necesites */
+.banner-list > .banner-item:nth-child(1) { animation-delay: 0s; }
+.banner-list > .banner-item:nth-child(2) { animation-delay: 0.12s; }
+.banner-list > .banner-item:nth-child(3) { animation-delay: 0.24s; }
+.banner-list > .banner-item:nth-child(4) { animation-delay: 0.36s; }
+.banner-list > .banner-item:nth-child(5) { animation-delay: 0.48s; }
+.banner-list > .banner-item:nth-child(6) { animation-delay: 0.60s; }
+.banner-list > .banner-item:nth-child(7) { animation-delay: 0.72s; }
+
+/* Asegura que elementos internos no reciban animación heredada si hubiera reglas globales */
+.banner-item * {
+  animation: none !important;
+}
+
+/* Respeta preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .banner-list > .banner-item {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Aplica animación de entrada solo a las tarjetas (stagger) */
+.experience-list > .experience-card {
+  opacity: 0;
+  animation-name: fadeUp;
+  animation-duration: 520ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(.2,.8,.2,1);
+}
+
+/* Stagger por posición */
+.experience-list > .experience-card:nth-child(1) { animation-delay: 0.06s; }
+.experience-list > .experience-card:nth-child(2) { animation-delay: 0.18s; }
+.experience-list > .experience-card:nth-child(3) { animation-delay: 0.30s; }
+.experience-list > .experience-card:nth-child(4) { animation-delay: 0.42s; }
+.experience-list > .experience-card:nth-child(5) { animation-delay: 0.54s; }
+.experience-list > .experience-card:nth-child(6) { animation-delay: 0.66s; }
+
+/* Respeta preferencia del usuario para reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .experience-list > .experience-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* Entrada (fade + lift) para tarjetas de proyectos */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(12px) scale(0.995); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Aplica animación a cada tarjeta (stagger) */
+.project-list > .project-card {
+  opacity: 0;
+  animation-name: fadeUp;
+  animation-duration: 420ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(.2,.85,.25,1);
+  will-change: transform, opacity;
+}
+
+/* Stagger por posición (ajusta si tienes más tarjetas) */
+.project-list > .project-card:nth-child(1) { animation-delay: 0.06s; }
+.project-list > .project-card:nth-child(2) { animation-delay: 0.18s; }
+.project-list > .project-card:nth-child(3) { animation-delay: 0.30s; }
+.project-list > .project-card:nth-child(4) { animation-delay: 0.42s; }
+.project-list > .project-card:nth-child(5) { animation-delay: 0.54s; }
+.project-list > .project-card:nth-child(6) { animation-delay: 0.66s; }
+
+/* Mejora visual: borde superior ya definido en el componente */
+/* Asegura preferencia por reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .project-list > .project-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* Entrada sutil para secciones */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+section#contacto { animation: fadeUp 480ms ease both; }
+
+/* Respeta preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  section#contacto { animation: none !important; }
+}
